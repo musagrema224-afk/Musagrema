@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musa Muhammad Grema — Web Developer &amp; Computer Science Student</title>
+  <meta name="description" content="Personal portfolio of Musa Muhammad Grema — 200 Level Computer Science student at University of Maiduguri and SIWES Web Development trainee at GiiT Computer LTD." />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Musa Muhammad Grema Home">
+        <svg class="brand-logo" width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="9" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+          <path d="M9 28V12L15 20L21 12V28" stroke="#18181B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M31 15.5C29.8 13.4 27.7 12.2 25.4 12.2C22 12.2 19.5 15.1 19.5 20C19.5 24.9 22 27.8 25.5 27.8C28.8 27.8 31 25.5 31 22.2V20.5H26" stroke="#9E4735" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Musa M. Grema</span>
+          <span class="brand-sub">Web Developer</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <div class="dropdown">
+          <button class="nav-link drop-btn" onclick="toggleDrop(event)">About Me</button>
+          <div class="drop-menu" id="aboutMenu">
+        <a href="#about" class="nav-link">About Me</a>
+        <a href="#skills" class="nav-link">My Skills</a>
+        <a href="#siwes" class="nav-link">SIWES Journey</a>
+        <a href="#achievements" class="nav-link">Achievements</a>
+          </div>
+        </div>
+
+        <a href="#projects" class="nav-link">My Projects</a>
+      </nav>
+
+      <div class="header-actions">
+         <a href="#contact" class="btn btn-primary btn-sm">Contact Me</a>
+      </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About Me</a>
+      <a href="#skills" class="mobile-link">My Skills</a>
+      <a href="#projects" class="mobile-link">My Projects</a>
+      <a href="#siwes" class="mobile-link">SIWES Journey</a>
+      <a href="#achievements" class="mobile-link">Achievements</a>
+      <a href="#contact" class="mobile-link">Contact Me</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HOME SECTION -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            Available for Web Development &amp; Freelance Work
+          </div>
+
+          <h1 class="hero-title">
+            Musa Muhammad <span class="accent-text">Grema</span>
+          </h1>
+
+          <p class="hero-lead">
+            300 Level Computer Science student at the <strong>University of Maiduguri</strong> and Web Development SIWES alumnus of <strong>GiiT Computer LTD</strong>. I design and build fast, responsive, and clean websites for businesses, institutions, and individuals.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">
+              Hire Me Today
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#projects" class="btn btn-secondary">View My Projects</a>
+          </div>
+
+          <div class="hero-socials">
+            <span class="social-label">Connect:</span>
+            <a href="https://facebook.com/search/top?q=Musa%20Muhammad" target="_blank" rel="noopener noreferrer" class="social-pill" title="Facebook: Musa Muhammad">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              Musa Muhammad
+            </a>
+            <a href="https://instagram.com/real_gremz" target="_blank" rel="noopener noreferrer" class="social-pill" title="Instagram: @real_gremz">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @real_gremz
+            </a>
+            <a href="mailto:Musagrema224@gmail.com" class="social-pill" title="Email Musa Muhammad Grema">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Musagrema224@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media reveal">
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img
+                src="561236_2.png"
+                alt="Portrait of Musa Muhammad Grema"
+                class="profile-portrait"
+                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='561236.png';}"
+              />
+            </div>
+            <div class="portrait-caption">
+              <div>
+                <p class="caption-name">Musa Muhammad Grema</p>
+                <p class="caption-role">Maiduguri, Borno State, Nigeria</p>
+              </div>
+              <span class="caption-tag">UNIMAID • CS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">01 / About Me</span>
+          <h2 class="section-title">Academic Foundation &amp; Career Goals</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story card reveal">
+            <div class="about-mini-header">
+              <img  src="561236_2.png" alt="Musa Grema" class="mini-avatar">
+              <div>
+                <h3>Hello, I'm Musa Muhammad Grema</h3>
+                <p class="muted-text">Computer Science Undergraduate &amp; Frontend Developer</p>
+              </div>
+            </div>
+
+            <p>
+              I am a <strong>300 Level Computer Science student</strong> at the <strong>University of Maiduguri</strong>, based in Maiduguri, Borno State, Nigeria. My passion lies in translating ideas into accessible, dependable web applications that solve real everyday problems for local businesses and organizations.
+            </p>
+            <p>
+              During my Student Industrial Work Experience Scheme (<strong>SIWES</strong>) in Web Development at <strong>GiiT Computer LTD</strong>, I bridged classroom theory with hands-on software engineering—building responsive interfaces, writing structured JavaScript, and collaborating within a real technology workspace.
+            </p>
+            <p class="mb-0">
+              <strong>Career Goal:</strong> To grow into a versatile Full-Stack Software Engineer capable of building scalable digital products, mentoring upcoming student developers in Northern Nigeria, and helping organizations establish a strong online presence.
+            </p>
+          </div>
+
+          <div class="about-facts reveal">
+            <div class="fact-card card">
+              <span class="fact-label">Institution</span>
+              <p class="fact-value">University of Maiduguri (UNIMAID)</p>
+              <span class="fact-meta">Department of Computer Science • 300 Level</span>
+            </div>
+
+            <div class="fact-card card">
+              <span class="fact-label">Industrial Training (SIWES)</span>
+              <p class="fact-value">GiiT Computer LTD</p>
+              <span class="fact-meta">Web Development Track • 16 Oct – 20 Jan</span>
+            </div>
+
+            <div class="fact-card card">
+              <span class="fact-label">Base &amp; Availability</span>
+              <p class="fact-value">Maiduguri, Borno State, Nigeria</p>
+              <span class="fact-meta">Open to Remote &amp; On-site Client Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MY SKILLS SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">02 / My Skills</span>
+          <h2 class="section-title">Technical Toolkit &amp; Capabilities</h2>
+          <p class="section-desc">Core web technologies and engineering practices sharpened through coursework and practical training at GiiT Computer LTD.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5"></div>
+            <div class="skill-top">
+              <span class="skill-badge">Core Web</span>
+              <span class="skill-level">95%</span>
+            </div>
+            <h3>HTML5 &amp; Semantic Markup</h3>
+            <p>Clean, accessible document architecture, SEO-ready structure, and standards-compliant forms.</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 95%"></div></div>
+          </div>
+
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><img src="397513104588181540.jpg" alt="CSS3"></div>
+            <div class="skill-top">
+              <span class="skill-badge">Styling &amp; Layout</span>
+              <span class="skill-level">90%</span>
+            </div>
+            <h3>CSS3, Flexbox &amp; Grid</h3>
+            <p>Modern responsive layouts, custom properties, fluid typography, and mobile-first styling.</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 90%"></div></div>
+          </div>
+
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript"></div>
+            <div class="skill-top">
+              <span class="skill-badge">Interactivity</span>
+              <span class="skill-level">85%</span>
+            </div>
+            <h3>JavaScript (ES6+)</h3>
+            <p>DOM manipulation, dynamic filtering, interactive modals, form validation, and client-side state.</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 85%"></div></div>
+          </div>
+
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><img src="https://cdn.simpleicons.org/bootstrap/7952B3" alt="Responsive"></div>
+            <div class="skill-top">
+              <span class="skill-badge">UI Engineering</span>
+              <span class="skill-level">88%</span>
+            </div>
+            <h3>Responsive Web Design</h3>
+            <p>Cross-device compatibility tested across mobile phones, tablets, and desktop viewports.</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 88%"></div></div>
+          </div>
+
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><img src="https://cdn.simpleicons.org/git/F05032" alt="Git"></div>
+            <div class="skill-top">
+              <span class="skill-badge">Workflow</span>
+              <span class="skill-level">82%</span>
+            </div>
+            <h3>Git, GitHub &amp; Version Control</h3>
+            <p>Branch management, clean commit histories, code reviews, and collaborative project delivery.</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 82%"></div></div>
+          </div>
+
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><img src="https://cdn.simpleicons.org/figma/F24E1E" alt="Figma"></div>
+            <div class="skill-top">
+              <span class="skill-badge">Problem Solving</span>
+              <span class="skill-level">86%</span>
+            </div>
+            <h3>UI Wireframing &amp; Debugging</h3>
+            <p>Browser DevTools profiling, layout troubleshooting, and translating client briefs into clean interfaces.</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 86%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MY PROJECTS SECTION -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="eyebrow">03 / My Projects</span>
+            <h2 class="section-title">Selected Web Development Work</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter Projects">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="siwes">SIWES Work</button>
+            <button class="filter-btn" data-filter="web">Web Apps</button>
+            <button class="filter-btn" data-filter="academic">Academic</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 -->
+<article class="project-card card reveal" data-category="siwes web">
+  <div class="project-preview preview-1">
+    <div class="browser-bar">
+      <span></span><span></span><span></span>
+      <small>giit-portal.local</small>
+    </div>
+    <div class="mockup-body">
+      <h4>GiiT Trainee Attendance &amp; Logbook Portal</h4>
+      <img src="Screenshot 2026-11-20 022942.png" alt="">
+      <h4>GiiT Trainee Attendance &amp; Logbook Portal</h4>
+      <div class="mockup-grid-mini">
+        
+      </div>
+    </div>
+  </div>
+  <div class="project-content">
+    <div class="project-tags">
+      <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+    </div>
+    <h3>GiiT Trainee Logbook &amp; Attendance System</h3>
+    <p>A clean web interface built during my SIWES attachment at GiiT Computer LTD to help trainees record daily tasks, track weekly milestones, and export progress summaries.</p>
+    <a href="giit-portal/index.html" class="btn-link">View Live Project &rarr;</a>
+  </div>
+</article>
+
+          <!-- Project 2 -->
+          <article class="project-card card reveal" data-category="web">
+            <div class="project-preview preview-2">
+              <div class="browser-bar">
+                <span></span><span></span><span></span>
+                <small>borno-biz.ng</small>
+              </div>
+              <div class="mockup-body">
+                <img src="Screenshot 2026-11-20 023803.png" alt="">
+                <h4>Maiduguri SME Business Landing Page</h4>
+                <div class="mockup-grid-mini">
+                </div>
+              </div>  
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span>Responsive UI</span><span>CSS Grid</span><span>JS</span>
+              </div>
+              <h3>Maiduguri Commercial Storefront &amp; Booking Site</h3>
+              <p>A fast, mobile-first business showcase website designed for local enterprises in Borno State, featuring service catalogs, customer inquiry forms, and instant WhatsApp/email contact.</p>
+             <a href="Maiduguri-SME/index.html" class="btn-link">
+  View Live Project &rarr;
+</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card card reveal" data-category="academic web">
+            <div class="project-preview preview-3">
+              <div class="browser-bar">
+                <span></span><span></span><span></span>
+                <small>unimaid-cs-calc</small>
+              </div>
+              <div class="mockup-body">
+                <img src="Screenshot 2026-11-20 023945.png" alt="">
+                <h4>UNIMAID 300L CGPA &amp; Course Planner</h4>
+                <div class="mockup-bars">
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span>JavaScript ES6</span><span>DOM</span><span>LocalStorage</span>
+              </div>
+              <h3>Computer Science CGPA &amp; Study Planner</h3>
+              <p>An interactive academic calculator tailored for University of Maiduguri students to compute semester GPAs, save course credit units locally, and plan target grades.</p>
+            <a href="unimaid-cgpa/index.html" class="btn-link">view live project &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card card reveal" data-category="siwes">
+            <div class="project-preview preview-4">
+              <div class="browser-bar">
+                <span></span><span></span><span></span>
+                <small>giit-hub.edu</small>
+              </div>
+              <div class="mockup-body">
+               <img src="Screenshot 2026-11-20 024010.png" alt="">
+                <h4>Web Dev Bootcamp Resource Directory</h4>
+                <div class="mockup-grid-mini">
+                   </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span>HTML5</span><span>CSS3</span><span>Search Filter</span>
+              </div>
+              <h3>Interactive Web Development Resource Hub</h3>
+              <p>A searchable documentation and starter-code hub developed at GiiT Computer LTD to assist incoming interns with HTML semantics, CSS layouts, and JavaScript exercises.</p>
+             <a href="giit-hub/index.html" class="btn-link">view live project &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SIWES JOURNEY SECTION -->
+    <section id="siwes" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">04 / SIWES Journey</span>
+          <h2 class="section-title">Industrial Training at GiiT Computer LTD</h2>
+          <p class="section-desc">
+            <strong>Organization:</strong> GiiT Computer LTD &nbsp;|&nbsp;
+            <strong>Field:</strong> Web Development &nbsp;|&nbsp;
+            <strong>Duration:</strong> 16 October – 20 January
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-marker">1</div>
+            <div class="timeline-card card">
+              <span class="timeline-date">Phase 01 • Commenced 16 October</span>
+              <h3>Onboarding &amp; Web Architecture Fundamentals</h3>
+              <p>Reported to GiiT Computer LTD for my SIWES placement in Web Development. Mastered professional folder organization, semantic HTML5 standards, and clean code conventions under supervisor mentorship.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker">2</div>
+            <div class="timeline-card card">
+              <span class="timeline-date">Phase 02 • November</span>
+              <h3>Modern CSS Layouts &amp; Responsive Design</h3>
+              <p>Built multi-section web pages from scratch using CSS Flexbox and Grid, ensuring crisp typography, balanced whitespace, and seamless rendering across mobile and desktop screens.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker">3</div>
+            <div class="timeline-card card">
+              <span class="timeline-date">Phase 03 • December</span>
+              <h3>JavaScript Interactivity &amp; Client-Side Logic</h3>
+              <p>Implemented dynamic user interfaces with vanilla JavaScript—handling form validation, interactive navigation, live content filtering, and browser storage without heavy dependencies.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker">4</div>
+            <div class="timeline-card card">
+              <span class="timeline-date">Phase 04 • Completed 20 January</span>
+              <h3>Capstone Delivery, Code Review &amp; Evaluation</h3>
+              <p>Successfully defended and delivered completed web projects on 20 January, earning commendation from industry supervisors at GiiT Computer LTD for dedication, clean UI execution, and problem-solving.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ACHIEVEMENTS SECTION -->
+    <section id="achievements" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">05 / Achievements</span>
+          <h2 class="section-title">Milestones &amp; Key Takeaways</h2>
+        </div>
+
+        <div class="achievements-grid">
+          <div class="achievement-card card reveal">
+            <div class="achievement-icon">01</div>
+            <h3>Successful SIWES Completion</h3>
+            <p>Completed the intensive Web Development industrial attachment at GiiT Computer LTD (16 October – 20 January) with full technical logbook verification.</p>
+          </div>
+
+          <div class="achievement-card card reveal">
+            <div class="achievement-icon">02</div>
+            <h3>Production-Ready Frontend Builds</h3>
+            <p>Transitioned from writing basic static pages to architecting complete, responsive, multi-section websites using pure HTML5, CSS3, and JavaScript.</p>
+          </div>
+
+          <div class="achievement-card card reveal">
+            <div class="achievement-icon">03</div>
+            <h3>Peer Collaboration &amp; Mentorship</h3>
+            <p>Collaborated with fellow Computer Science trainees on debugging sessions, layout reviews, and collaborative Git workflows.</p>
+          </div>
+
+          <div class="achievement-card card reveal">
+            <div class="achievement-icon">04</div>
+            <h3>Client-Ready Delivery Mindset</h3>
+            <p>Learned how to gather client requirements, structure clear user journeys, and deliver dependable websites tailored for businesses in Maiduguri and beyond.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT ME SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">06 / Contact Me</span>
+          <h2 class="section-title">Let's Build Your Next Website</h2>
+          <p class="section-desc">Looking for a reliable web developer for your business, personal brand, or project? Reach out directly via email, social media, or the inquiry form below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-card card">
+              <h3>Direct Contact Details</h3>
+              <p class="muted-text">Fast response for freelance projects, website redesigns, and collaborations.</p>
+
+              <div class="contact-list">
+                <div class="contact-item">
+                  <span class="contact-label">Email Address</span>
+                  <div class="email-row">
+                    <a href="mailto:Musagrema224@gmail.com" class="contact-value">Musagrema224@gmail.com</a>
+                    <button type="button" class="copy-btn" id="copyEmailBtn" title="Copy Email">Copy</button>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Maiduguri, Borno State, Nigeria</span>
+                </div>
+
+                <div class="contact-item">
+                  <span class="contact-label">Facebook</span>
+                  <a href="https://facebook.com/search/top?q=Musa%20Muhammad" target="_blank" rel="noopener noreferrer" class="contact-value link-accent">
+                    Musa Muhammad &nearr;
+                  </a>
+                </div>
+
+                <div class="contact-item">
+                  <span class="contact-label">Instagram</span>
+                  <a href="https://instagram.com/real_gremz" target="_blank" rel="noopener noreferrer" class="contact-value link-accent">
+                    @real_gremz &nearr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form card reveal" id="hireForm">
+            <h3>Send a Hiring Inquiry</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Your Name</label>
+                <input type="text" id="clientName" name="clientName" placeholder="e.g. Ibrahim Usman" required />
+              </div>
+              <div class="form-group">
+                <label for="clientEmail">Your Email</label>
+                <input type="email" id="clientEmail" name="clientEmail" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="projectType">Project Type</label>
+              <select id="projectType" name="projectType">
+                <option value="Business / Company Website">Business / Company Website</option>
+                <option value="Personal Portfolio Website">Personal Portfolio Website</option>
+                <option value="Landing Page / Redesign">Landing Page / Redesign</option>
+                <option value="Frontend Web Collaboration">Frontend Web Collaboration</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="projectMessage">Project Details</label>
+              <textarea id="projectMessage" name="projectMessage" rows="4" placeholder="Tell me about your website goals, timeline, and features needed..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Send Message to Musa
+            </button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="9" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+          <path d="M9 28V12L15 20L21 12V28" stroke="#18181B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M31 15.5C29.8 13.4 27.7 12.2 25.4 12.2C22 12.2 19.5 15.1 19.5 20C19.5 24.9 22 27.8 25.5 27.8C28.8 27.8 31 25.5 31 22.2V20.5H26" stroke="#9E4735" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>&copy; <span id="currentYear"></span> Musa Muhammad Grema. All rights reserved.</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://facebook.com/search/top?q=Musa%20Muhammad" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://instagram.com/real_gremz" target="_blank" rel="noopener noreferrer">Instagram (@real_gremz)</a>
+        <a href="mailto:Musagrema224@gmail.com">Musagrema224@gmail.com</a>
+        <a href="#top">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-dialog card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <span class="eyebrow" id="modalCategory">Project Case Study</span>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close Modal">&times;</button>
+      </div>
+      <h3 id="modalTitle">Project Title</h3>
+      <p id="modalDescription"></p>
+      <div class="modal-highlights">
+        <h4>Key Highlights &amp; Implementation</h4>
+        <ul id="modalBullets"></ul>
+      </div>
+      <div class="modal-footer">
+        <div class="project-tags" id="modalTags"></div>
+        <a href="#contact" class="btn btn-primary btn-sm" id="modalHireBtn">Request Similar Project</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

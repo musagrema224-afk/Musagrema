@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIMAID 200L CGPA & Course Planner</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a}
+header{background:#1e3a8a;color:#fff;padding:22px}
+header h1{margin:0;font-size:22px}
+header p{margin:5px 0 0;opacity:.85}
+.wrap{max-width:900px;margin:20px auto;padding:0 15px}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#fff;padding:16px;border-radius:10px;text-align:center}
+.card b{font-size:30px;display:block;color:#1e3a8a}
+.box{background:#fff;padding:18px;border-radius:10px;margin-top:15px}
+h2{margin:0 0 12px;font-size:18px}
+input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px}
+button{padding:10px 16px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn-blue{background:#1e3a8a;color:#fff}
+.btn-green{background:#16a34a;color:#fff}
+.btn-red{background:#ef4444;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left;font-size:14px}
+.result{font-size:20px;font-weight:bold}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>UNIMAID 200L CGPA & Course Planner</h1>
+<p>University of Maiduguri • Computer Science • Built by Musa M. Grema</p>
+</header>
+<div class="wrap">
+<div class="cards">
+<div class="card"><span>Total Units</span><b id="totalUnits">0</b></div>
+<div class="card"><span>Semester GPA</span><b id="gpaOut">0.00</b></div>
+<div class="card"><span>Your CGPA</span><b id="cgpaOut">0.00</b></div>
+</div>
+
+<div class="box">
+<h2>1. Add a Course</h2>
+<input id="code" placeholder="Course Code e.g. CSC 201">
+<input id="title" placeholder="Course Title e.g. Computer Programming II">
+<select id="units"><option value="1">1 Unit</option><option value="2" selected>2 Units</option><option value="3">3 Units</option><option value="4">4 Units</option></select>
+<select id="grade"><option value="5">A (5)</option><option value="4">B (4)</option><option value="3" selected>C (3)</option><option value="2">D (2)</option><option value="1">E (1)</option><option value="0">F (0)</option></select>
+<div class="row" style="margin-top:8px">
+<button class="btn-blue" onclick="addCourse()">Add Course</button>
+<button class="btn-red" onclick="clearCourses()">Clear All Courses</button>
+</div>
+</div>
+
+<div class="box">
+<h2>Your Courses This Semester</h2>
+<table><thead><tr><th>Code</th><th>Title</th><th>Units</th><th>Grade</th><th>Points</th><th></th></tr></thead><tbody id="courseTable"></tbody></table>
+</div>
+
+<div class="box">
+<h2>2. Calculate CGPA + Target</h2>
+<label>Previous CGPA (100L)</label>
+<input type="number" id="prevCgpa" step="0.01" placeholder="e.g. 3.50" value="0">
+<label>Previous Total Units (100L)</label>
+<input type="number" id="prevUnits" placeholder="e.g. 36" value="0">
+<label>Target CGPA</label>
+<input type="number" id="target" step="0.01" placeholder="e.g. 4.00" value="4.00">
+<button class="btn-green" onclick="calc()">Calculate CGPA & Target</button>
+<p class="result" id="targetResult"></p>
+<p><button class="btn-blue" onclick="window.print()">Print / Save Result</button></p>
+</div>
+<p><a href="../index.html">← Back to Portfolio</a></p>
+</div>
+
+<script>
+let courses = JSON.parse(localStorage.getItem('unimaid_courses') || '[]');
+function save(){ localStorage.setItem('unimaid_courses', JSON.stringify(courses)); render(); }
+function addCourse(){
+  let code = document.getElementById('code').value.trim();
+  let title = document.getElementById('title').value.trim() || code;
+  let units = Number(document.getElementById('units').value);
+  let grade = Number(document.getElementById('grade').value);
+  if(!code){ alert('Enter course code'); return; }
+  courses.push({code, title, units, grade}); save();
+  document.getElementById('code').value=''; document.getElementById('title').value='';
+}
+function removeCourse(i){ courses.splice(i,1); save(); }
+function clearCourses(){ if(confirm('Clear all courses?')){ courses=[]; save(); } }
+function calc(){
+  let totalUnits = courses.reduce((s,c)=>s+c.units,0);
+  let totalPoints = courses.reduce((s,c)=>s+c.units*c.grade,0);
+  let gpa = totalUnits ? totalPoints/totalUnits : 0;
+  let prevCgpa = Number(document.getElementById('prevCgpa').value||0);
+  let prevUnits = Number(document.getElementById('prevUnits').value||0);
+  let target = Number(document.getElementById('target').value||0);
+  let cgpa = (prevUnits+totalUnits) ? (prevCgpa*prevUnits + totalPoints)/(prevUnits+totalUnits) : 0;
+  document.getElementById('gpaOut').textContent = gpa.toFixed(2);
+  document.getElementById('cgpaOut').textContent = cgpa.toFixed(2);
+  document.getElementById('totalUnits').textContent = totalUnits;
+  let needed = 0;
+  if(totalUnits>0){
+    needed = (target*(prevUnits+totalUnits) - prevCgpa*prevUnits)/totalUnits;
+  }
+  let msg = 'Semester GPA: ' + gpa.toFixed(2) + ' | CGPA: ' + cgpa.toFixed(2);
+  if(needed>5) msg += '. Target ' + target.toFixed(2) + ' is not possible this semester alone - you need ' + needed.toFixed(2) + ' average.';
+  else if(needed>0) msg += '. To reach target ' + target.toFixed(2) + ', you need average of ' + needed.toFixed(2) + ' next semester.';
+  else msg += '. You are already above your target!';
+  document.getElementById('targetResult').textContent = msg;
+}
+function render(){
+  let grades = ['F','E','D','C','B','A'];
+  document.getElementById('courseTable').innerHTML = courses.map((c,i)=>`<tr><td>${c.code}</td><td>${c.title}</td><td>${c.units}</td><td>${grades[c.grade]}</td><td>${c.units*c.grade}</td><td><button onclick="removeCourse(${i})">X</button></td></tr>`).join('') || '<tr><td colspan=6>No courses yet - add CSC 201, CSC 202, etc.</td></tr>';
+  calc();
+}
+render();
+</script>
+</body>
+</html>

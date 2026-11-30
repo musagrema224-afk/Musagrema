@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiiT Trainee Attendance & Logbook Portal</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a}
+header{background:#0f172a;color:#fff;padding:20px}
+header h1{margin:0;font-size:22px}
+header p{margin:5px 0 0;opacity:.8}
+.wrap{max-width:900px;margin:20px auto;padding:0 15px}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#fff;padding:15px;border-radius:10px;text-align:center}
+.card b{font-size:28px;display:block}
+.box{background:#fff;padding:18px;border-radius:10px;margin-top:15px}
+h2{margin:0 0 12px;font-size:18px}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px}
+button{padding:10px 16px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn-dark{background:#0f172a;color:#fff}
+.btn-green{background:#16a34a;color:#fff}
+.btn-orange{background:#f59e0b}
+.btn-red{background:#ef4444;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left;font-size:14px}
+a{color:#0f172a}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>GiiT Trainee Attendance & Logbook Portal</h1>
+<p>GiiT Computer LTD • SIWES Trainee Portal • Built by Musa M. Grema</p>
+</header>
+
+<div class="wrap">
+<div class="cards">
+<div class="card"><span>Total Days Marked</span><b id="totalDays">0</b></div>
+<div class="card"><span>Present Days</span><b id="presentDays">0</b></div>
+<div class="card"><span>Logbook Entries</span><b id="totalLogs">0</b></div>
+</div>
+
+<div class="box">
+<h2>1. Mark Today's Attendance</h2>
+<label>Trainee Name</label>
+<input id="traineeName" placeholder="e.g. Musa Muhammad Grema" value="Musa Muhammad Grema">
+<label>Date</label>
+<input type="date" id="attDate">
+<label>Status</label>
+<select id="attStatus">
+<option>Present</option><option>Late</option><option>Absent</option><option>On Leave</option>
+</select>
+<label>Time In</label>
+<input type="time" id="timeIn" value="08:00">
+<div class="row" style="margin-top:10px">
+<button class="btn-green" onclick="markAttendance()">Mark Attendance</button>
+<button class="btn-dark" onclick="window.print()">Print / Export Summary</button>
+<button class="btn-red" onclick="clearAll()">Clear All Data</button>
+</div>
+</div>
+
+<div class="box">
+<h2>2. Daily Logbook Entry</h2>
+<label>Date</label>
+<input type="date" id="logDate">
+<label>Task / Work Done Today</label>
+<input id="logTask" placeholder="e.g. Built portfolio project page with HTML & CSS">
+<label>Hours Spent</label>
+<input type="number" id="logHours" placeholder="e.g. 6" min="1" max="12">
+<label>What I Learned</label>
+<textarea id="logLearned" rows="3" placeholder="e.g. Learned how to link project pages and fix broken links"></textarea>
+<button class="btn-dark" onclick="addLog()">Save Logbook Entry</button>
+</div>
+
+<div class="box">
+<h2>Attendance Records</h2>
+<table><thead><tr><th>Date</th><th>Name</th><th>Status</th><th>Time In</th></tr></thead><tbody id="attTable"></tbody></table>
+</div>
+
+<div class="box">
+<h2>Logbook Records</h2>
+<table><thead><tr><th>Date</th><th>Task</th><th>Hours</th><th>Learned</th></tr></thead><tbody id="logTable"></tbody></table>
+</div>
+
+<p><a href="../../index.html">← Back to Portfolio</a></p>
+</div>
+
+<script>
+let att = JSON.parse(localStorage.getItem('giit_att') || '[]');
+let logs = JSON.parse(localStorage.getItem('giit_logs') || '[]');
+function today(){ return new Date().toISOString().slice(0,10); }
+document.getElementById('attDate').value = today();
+document.getElementById('logDate').value = today();
+function save(){ localStorage.setItem('giit_att', JSON.stringify(att)); localStorage.setItem('giit_logs', JSON.stringify(logs)); render(); }
+function markAttendance(){
+  let name = document.getElementById('traineeName').value || 'Trainee';
+  let date = document.getElementById('attDate').value || today();
+  let status = document.getElementById('attStatus').value;
+  let time = document.getElementById('timeIn').value;
+  att.unshift({date, name, status, time}); save(); alert('Attendance marked: ' + status + ' on ' + date);
+}
+function addLog(){
+  let date = document.getElementById('logDate').value || today();
+  let task = document.getElementById('logTask').value;
+  let hours = document.getElementById('logHours').value || 0;
+  let learned = document.getElementById('logLearned').value;
+  if(!task){ alert('Please write the task you did today'); return; }
+  logs.unshift({date, task, hours, learned}); save();
+  document.getElementById('logTask').value=''; document.getElementById('logLearned').value='';
+  alert('Logbook entry saved!');
+}
+function clearAll(){ if(confirm('Delete all attendance and logbook data?')){ att=[]; logs=[]; save(); } }
+function render(){
+  document.getElementById('totalDays').textContent = att.length;
+  document.getElementById('presentDays').textContent = att.filter(a=>a.status==='Present').length;
+  document.getElementById('totalLogs').textContent = logs.length;
+  document.getElementById('attTable').innerHTML = att.map(a=>`<tr><td>${a.date}</td><td>${a.name}</td><td>${a.status}</td><td>${a.time}</td></tr>`).join('') || '<tr><td colspan=4>No attendance yet</td></tr>';
+  document.getElementById('logTable').innerHTML = logs.map(l=>`<tr><td>${l.date}</td><td>${l.task}</td><td>${l.hours} hrs</td><td>${l.learned}</td></tr>`).join('') || '<tr><td colspan=4>No logbook entries yet</td></tr>';
+}
+render();
+</script>
+</body>
+</html>

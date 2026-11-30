@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borno Biz | Maiduguri SME Landing Page</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#fff7ed;color:#1f2937;line-height:1.6}
+  header{background:#0f766e;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+  header h2{font-size:20px}
+  header a{color:#fff;text-decoration:none;margin-left:15px;font-weight:bold}
+  .hero{background:linear-gradient(135deg,#0f766e,#f59e0b);color:#fff;padding:60px 20px;text-align:center}
+  .hero h1{font-size:36px;margin-bottom:10px}
+  .hero p{max-width:600px;margin:0 auto 20px}
+  .btn{display:inline-block;background:#fff;color:#0f766e;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px}
+  .section{padding:40px 20px;max-width:1000px;margin:auto}
+  .section h2{text-align:center;margin-bottom:20px;color:#0f766e}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px}
+  .price{color:#0f766e;font-weight:bold;margin-top:10px}
+  .form-box{background:#fff;padding:20px;border-radius:12px;border:1px solid #e5e7eb;max-width:500px;margin:auto}
+  input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #d1d5db;border-radius:8px}
+  button{width:100%;padding:13px;background:#0f766e;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+  footer{background:#111827;color:#fff;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h2>Borno Biz</h2>
+  <nav><a href="#services">Services</a><a href="#products">Products</a><a href="#contact">Contact</a></nav>
+</header>
+<section class="hero">
+  <h1>Your Trusted Business in Maiduguri, Borno State</h1>
+  <p>We provide quality products and fast services to customers in Maiduguri and across Borno State. Order today via WhatsApp or our inquiry form.</p>
+  <a class="btn" href="https://wa.me/2348000000000?text=Hello%20Borno%20Biz">Chat on WhatsApp</a>
+  <a class="btn" href="#contact">Make Inquiry</a>
+</section>
+<section class="section" id="services">
+  <h2>Our Services</h2>
+  <div class="grid">
+    <div class="card"><h3>🛍️ Retail & Wholesale</h3><p>Quality goods at affordable prices for individuals and shops in Maiduguri.</p></div>
+    <div class="card"><h3>🚚 Fast Delivery</h3><p>Same-day delivery within Maiduguri town.</p></div>
+    <div class="card"><h3>💻 Business Support</h3><p>We help small businesses create simple websites, flyers and WhatsApp catalogs.</p></div>
+  </div>
+</section>
+<section class="section" id="products">
+  <h2>Featured Products</h2>
+  <div class="grid">
+    <div class="card"><h3>Product 1 - Example Bag</h3><p>Durable and affordable.</p><p class="price">₦15,000</p></div>
+    <div class="card"><h3>Product 2 - Example Shoes</h3><p>Comfortable and stylish.</p><p class="price">₦25,000</p></div>
+    <div class="card"><h3>Service - Website Design</h3><p>Simple 1-page website for your SME like this one.</p><p class="price">From ₦50,000</p></div>
+  </div>
+</section>
+<section class="section" id="contact">
+  <h2>Customer Inquiry Form</h2>
+  <div class="form-box">
+    <form onsubmit="sendWhatsApp(event)">
+      <label>Your Name</label><input type="text" id="name" required>
+      <label>What do you need?</label>
+      <select id="service"><option>Retail / Wholesale</option><option>Delivery</option><option>Website Design</option></select>
+      <label>Message</label><textarea id="msg" rows="4" required></textarea>
+      <button type="submit">Send via WhatsApp</button>
+    </form>
+    <p style="text-align:center;margin-top:15px">Location: Maiduguri, Borno State</p>
+  </div>
+</section>
+<footer><p>© 2026 Borno Biz - Maiduguri SME Practice Project by Musa M. Grema</p></footer>
+<script>
+function sendWhatsApp(e){
+  e.preventDefault();
+  let name=document.getElementById('name').value;
+  let service=document.getElementById('service').value;
+  let msg=document.getElementById('msg').value;
+  window.open('https://wa.me/2349124304524?text='+encodeURIComponent(`Hello Borno Biz, my name is ${name}. I need: ${service}. Message: ${msg}`),'_blank');
+}
+</script>
+</body>
+</html>

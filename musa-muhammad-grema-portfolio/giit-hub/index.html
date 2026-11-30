@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiiT Web Dev Bootcamp Resource Hub</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a}
+header{background:#0f172a;color:#fff;padding:22px}
+header h1{margin:0;font-size:22px}
+header p{margin:5px 0 0;opacity:.8}
+.wrap{max-width:900px;margin:20px auto;padding:0 15px}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters button{padding:8px 16px;border:0;border-radius:20px;cursor:pointer;font-weight:bold;background:#e2e8f0}
+.filters button.active{background:#0f172a;color:#fff}
+.card{background:#fff;padding:18px;border-radius:10px;margin-bottom:12px}
+.card h3{margin:0 0 6px}
+.tag{display:inline-block;background:#fef3c7;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+pre{background:#0f172a;color:#a7f3d0;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
+button{padding:8px 14px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn-copy{background:#f59e0b}
+.btn-learn{background:#16a34a;color:#fff}
+.learned{border:2px solid #16a34a}
+.progress{font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>GiiT Web Dev Bootcamp Resource Hub</h1>
+<p>GiiT Computer LTD • Training Hub for Incoming Interns • By Musa M. Grema</p>
+<p class="progress" id="progressText">Progress: 0 / 6 learned</p>
+</header>
+<div class="wrap">
+<input id="search" placeholder="Search... e.g. flexbox, html, javascript, button" oninput="render()">
+<div class="filters">
+<button class="active" onclick="setFilter('All',this)">All</button>
+<button onclick="setFilter('HTML',this)">HTML</button>
+<button onclick="setFilter('CSS',this)">CSS</button>
+<button onclick="setFilter('JavaScript',this)">JavaScript</button>
+<button onclick="setFilter('Learned',this)">Learned Only</button>
+</div>
+<div id="list"></div>
+<p><a href="../index.html">← Back to Portfolio</a></p>
+</div>
+<script>
+let currentFilter='All';
+let learned = JSON.parse(localStorage.getItem('giit_learned') || '[]');
+let resources=[
+{id:1,cat:'HTML',title:'HTML Semantics - Page Structure',desc:'Use header, main, section, footer instead of only divs. It helps Google and screen readers understand your page.',code:'<header>\n  <h1>My Site</h1>\n</header>\n<main>\n  <section>Content here</section>\n</main>\n<footer>© 2026</footer>'},
+{id:2,cat:'HTML',title:'HTML Forms - Login Form',desc:'label + input + required. This is how Borno Biz WhatsApp order form works.',code:'<form>\n  <label>Name</label>\n  <input required placeholder="Your name">\n  <button>Submit</button>\n</form>'},
+{id:3,cat:'CSS',title:'CSS Layout - Flexbox Card',desc:'display:flex puts boxes side-by-side. Use gap for space, justify-content for alignment.',code:'.cards{display:flex;gap:12px;}\n.card{flex:1;background:#fff;padding:16px;border-radius:10px;}'},
+{id:4,cat:'CSS',title:'CSS Layout - Grid 2 Columns',desc:'grid-template-columns: 1fr 1fr makes 2 equal columns. This is how your portfolio projects are laid out.',code:'.grid{display:grid;\ngrid-template-columns:1fr 1fr;gap:16px;}\n@media(max-width:600px){.grid{grid-template-columns:1fr;}}'},
+{id:5,cat:'JavaScript',title:'JavaScript - Search Filter',desc:'oninput + includes() = live search. This is how this hub filters.',code:'function search(){\n  let q = document.getElementById("search").value.toLowerCase();\n  let filtered = resources.filter(r => r.title.toLowerCase().includes(q));\n  render(filtered);\n}'},
+{id:6,cat:'JavaScript',title:'JavaScript - CGPA Calculator Logic',desc:'Grade points x Units / Total Units = GPA. Same logic as your UNIMAID planner.',code:'let total = courses.reduce((s,c)=>s+c.units,0);\nlet points = courses.reduce((s,c)=>s+c.units*c.grade,0);\nlet gpa = points / total;'}
+];
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); render();
+}
+function toggleLearned(id){
+  if(learned.includes(id)) learned=learned.filter(x=>x!==id);
+  else learned.push(id);
+  localStorage.setItem('giit_learned',JSON.stringify(learned)); render();
+}
+function copyCode(id){
+  let r=resources.find(x=>x.id===id);
+  navigator.clipboard.writeText(r.code).then(()=>alert('Copied! Paste in VS Code'));
+}
+function render(){
+  let q=document.getElementById('search').value.toLowerCase();
+  let list=resources.filter(r=>{
+    let matchFilter = currentFilter==='All' ? true : currentFilter==='Learned' ? learned.includes(r.id) : r.cat===currentFilter;
+    let matchSearch = (r.title+r.desc+r.cat).toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+  document.getElementById('progressText').textContent='Progress: '+learned.length+' / '+resources.length+' learned';
+  document.getElementById('list').innerHTML=list.map(r=>`
+    <div class="card ${learned.includes(r.id)?'learned':''}">
+      <span class="tag">${r.cat}</span>
+      <h3>${r.title}</h3>
+      <p>${r.desc}</p>
+      <pre>${r.code.replace(/</g,'&lt;')}</pre>
+      <button class="btn-copy" onclick="copyCode(${r.id})">Copy Code</button>
+      <button class="btn-learn" onclick="toggleLearned(${r.id})">${learned.includes(r.id)?'✓ Learned - Click to Unmark':'Mark as Learned'}</button>
+    </div>`).join('') || '<p>No results. Try flexbox, html, form, or grid.</p>';
+}
+render();
+</script>
+</body>
+</html>
